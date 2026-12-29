@@ -1,33 +1,33 @@
-# taf-bamtools
+# BamTools
 
-TAFFISH wrapper for [BamTools](https://github.com/pezmaster31/bamtools), a
-command-line toolkit for reading, writing, filtering, sorting, indexing, and
-summarizing BAM alignment files.
+BamTools sorts, filters and summarizes BAM alignments and can convert them to SAM.
 
-This repository packages upstream BamTools 2.5.3 as a TAFFISH tool app. It
-exposes upstream `bamtools` through a versioned TAFFISH entry point while
-keeping the runtime environment inside a portable Debian 12 container image.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bamtools` · `2.5.3-r1` · [Upstream](https://github.com/pezmaster31/bamtools) · [TAFFISH Hub](https://taffish.github.io/en/apps/bamtools/2.5.3-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install bamtools
-```
-
-Install the exact release:
-
-```sh
 taf install bamtools 2.5.3-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Run from the directory containing a readable `input.bam`.
 
 ```sh
-taf install --from .
+taf-bamtools-v2.5.3-r1 bamtools stats -in input.bam
 ```
+
+Read the alignment statistics in the terminal. This command does not request an output BAM.
 
 ## Usage
 
@@ -75,7 +75,61 @@ taf-bamtools -- --version
 taf-bamtools -- --help
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-bamtools-v2.5.3-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bamtools/2.5.3-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+BamTools reads BAM alignments. Statistics and headers can be viewed in the terminal, while the file examples produce a sorted BAM, a BAM index or a SAM text file.
+
+## Technical Details
+
+Release: [v2.5.3-r1](https://github.com/taffish/bamtools/tree/v2.5.3-r1) · [Package manifest](https://github.com/taffish/bamtools/blob/580ad7aa5e1e66b0eba2f075758195746db56b6f/taffish.toml) · Image: `ghcr.io/taffish/bamtools:2.5.3-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [BamTools](https://github.com/pezmaster31/bamtools), a
+command-line toolkit for reading, writing, filtering, sorting, indexing, and
+summarizing BAM alignment files.
+
+This repository packages upstream BamTools 2.5.3 as a TAFFISH tool app. It
+exposes upstream `bamtools` through a versioned TAFFISH entry point while
+keeping the runtime environment inside a portable Debian 12 container image.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install bamtools
+```
+
+Install the exact release:
+
+```sh
+taf install bamtools 2.5.3-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: bamtools
@@ -85,7 +139,10 @@ kind: tool
 image: ghcr.io/taffish/bamtools:2.5.3-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It compiles BamTools
 2.5.3 from the upstream GitHub release tarball in a builder stage, then copies
@@ -111,16 +168,10 @@ The builder stage uses `ca-certificates` and `curl` only to fetch the upstream
 source tarball over HTTPS. The final runtime image does not keep those build
 tools.
 
-## Upstream
+</details>
 
-- Project: BamTools
-- Homepage: <https://github.com/pezmaster31/bamtools/wiki>
-- Source: <https://github.com/pezmaster31/bamtools>
-- Release tags: <https://github.com/pezmaster31/bamtools/tags>
-- Debian package: <https://packages.debian.org/bookworm/bamtools>
-- Upstream license: MIT
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -135,6 +186,27 @@ docker run --rm ghcr.io/taffish/bamtools:2.5.3-r1 bamtools --help
 docker run --rm ghcr.io/taffish/bamtools:2.5.3-r1 bamtools --version
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+### Upstream
+
+- Project: BamTools
+- Homepage: <https://github.com/pezmaster31/bamtools/wiki>
+- Source: <https://github.com/pezmaster31/bamtools>
+- Release tags: <https://github.com/pezmaster31/bamtools/tags>
+- Debian package: <https://packages.debian.org/bookworm/bamtools>
+- Upstream license: MIT
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. BamTools and the
 Debian packages installed in the container are distributed under their own
 upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
