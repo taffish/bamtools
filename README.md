@@ -8,6 +8,10 @@ BamTools sorts, filters and summarizes BAM alignments and can convert them to SA
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**BamTools 2.5.3** runs as `bamtools`. Put the operation after this name, as in `bamtools stats` or `bamtools sort`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
