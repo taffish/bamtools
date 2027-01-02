@@ -2,9 +2,14 @@
 
 BamTools sorts, filters and summarizes BAM alignments and can convert them to SAM.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+BamTools is developed by the [BamTools project](https://github.com/pezmaster31/bamtools). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bamtools` · `2.5.3-r1` · [Upstream](https://github.com/pezmaster31/bamtools) · [TAFFISH Hub](https://taffish.github.io/en/apps/bamtools/2.5.3-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bamtools` · `2.5.3-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bamtools/2.5.3-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bamtools) and [GHCR](https://github.com/taffish/bamtools/pkgs/container/bamtools).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
